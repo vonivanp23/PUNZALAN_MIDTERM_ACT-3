@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Doctors Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #333;
+            color: white;
+            padding-top: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background-color: #575757;
+        }
+
+        .main-content {
+            margin-left: 250px; /* Adjust this to match sidebar width */
+            padding: 20px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .add-new-button {
+            background-color: #28a745; /* Green color */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .add-new-button:hover {
+            background-color: #218838;
+        }
+
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .table-controls .entries-dropdown label {
+            margin-right: 5px;
+        }
+
+        .table-controls .entries-dropdown select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .table-controls .search-bar input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+
+        .data-table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow-x: auto; /* Ensures table is scrollable on small screens */
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #eee;
+            padding: 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .data-table th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+        }
+
+        .data-table img {
+            width: 50px; /* Adjust image size as needed */
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .action-buttons button {
+            padding: 6px 12px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.3s;
+        }
+
+        .action-buttons .edit-btn {
+            background-color: #007bff; /* Blue color */
+            color: white;
+        }
+
+        .action-buttons .edit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .action-buttons .delete-btn {
+            background-color: #dc3545; /* Red color */
+            color: white;
+        }
+
+        .action-buttons .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .sidebar ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sidebar ul li {
+                flex: 1 1 auto; /* Allow items to grow/shrink and wrap */
+                text-align: center;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                margin-bottom: 10px;
+            }
+            .table-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .table-controls .entries-dropdown,
+            .table-controls .search-bar {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .table-controls .search-bar input {
+                width: calc(100% - 18px); /* Adjust for padding and border */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+
+             <li><a href="hero.html" >Hero</a></li>
+            <li><a href="lets_build.html">What is chatgpt</a></li>
+            <li><a href="future.html">The Future is Now</a></li>
+            <li><a href="early.html">Request early access</a></li>
+            <li><a href="happening.html"class="active">A Lot is Happening</a></li>
+            <li><a href="index.html">---back---</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>View All Doctors</h1>
+            <a href="#" class="add-new-button">Add New Blog</a>
+        </div>
+
+        <div class="data-table-container">
+            <div class="table-controls">
+                <div class="entries-dropdown">
+                    <label for="show-entries">Show</label>
+                    <select id="show-entries">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span>entries</span>
+                </div>
+                <div class="search-bar">
+                    <label for="search-input">Search:</label>
+                    <input type="text" id="search-input" placeholder="Search...">
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Blog Title</th>
+                        <th>Date Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><img src="https://via.placeholder.com/50x50?text=Img1" alt="Blog Image 1"></td>
+                        <td>Exploring the Capabilities of GPT-3</td>
+                        <td>Sep 26, 2021</td>
+                        <td class="action-buttons">
+                            <button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><img src="https://via.placeholder.com/50x50?text=Img2" alt="Blog Image 2"></td>
+                        <td>The Future of AI with OpenAI</td>
+                        <td>Oct 26, 2021</td>
+                        <td class="action-buttons">
+                            <button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><img src="https://via.placeholder.com/50x50?text=Img3" alt="Blog Image 3"></td>
+                        <td>How GPT-3 is Changing the Tech Landscape</td>
+                        <td>Nov 26, 2021</td>
+                        <td class="action-buttons">
+                            <button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><img src="https://via.placeholder.com/50x50?text=Img4" alt="Blog Image 4"></td>
+                        <td>Innovations in AI: A Deep Dive</td>
+                        <td>Jan 26, 2022</td>
+                        <td class="action-buttons">
+                            <button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

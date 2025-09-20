@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify Hero/Banner Section</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #333;
+            color: white;
+            padding-top: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background-color: #575757;
+        }
+
+        .main-content {
+            margin-left: 250px; /* Adjust this to match sidebar width */
+            padding: 20px;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+            gap: 20px; /* Spacing between flex items */
+        }
+
+        .image-upload-section, .banner-details-section {
+            flex: 1; /* Allows sections to grow and shrink */
+            min-width: 300px; /* Minimum width before wrapping */
+        }
+
+        .image-upload-section img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+            display: block; /* Remove extra space below image */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding and border in element's total width */
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-update {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            float: right; /* Align button to the right */
+        }
+
+        .btn-update:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li><a href="hero.html" class="active">Hero</a></li>
+            <li><a href="lets_build.html">What is chatgpt</a></li>
+            <li><a href="future.html">The Future is Now</a></li>
+            <li><a href="early.html">Request early access</a></li>
+            <li><a href="happening.html">A Lot is Happening</a></li>
+            <li><a href="index.html">---back---</a></li>
+        </ul>
+    </div>
+
+    <<div class="main-content">
+    <div class="header">
+        <h1>Modify Hero/Banner Section</h1>
+    </div>
+
+    <!-- Hero Dashboard Section (Add this) -->
+<section class="container mx-auto px-6 lg:px-16 py-8 bg-gray-100 mt-8 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6">Hero Section Dashboard</h2>
+    <div class="space-y-4">
+        <div>
+            <label for="titleInput" class="block text-gray-700 text-sm font-bold mb-2">Hero Title:</label>
+            <input type="text" id="titleInput" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" value="Let's Build Something amazing with GPT-3 OpenAI">
+        </div>
+        <div>
+            <label for="descriptionTextarea" class="block text-gray-700 text-sm font-bold mb-2">Hero Description:</label>
+            <textarea id="descriptionTextarea" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" rows="4">Yet bed any for travelling assistance indulgence unpleasing. Not thoughts all exercise blessing. Indulgence way everything joy alteration boisterous the attachment. Party we years to order allow asked of.</textarea>
+        </div>
+        <div>
+            <label for="imageUpload" class="block text-gray-700 text-sm font-bold mb-2">Hero Image:</label>
+            <input type="file" id="imageUpload" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            <img id="imagePreview" src="image/headdd.png" alt="Image Preview" class="mt-4 max-w-xs h-auto border rounded-md">
+        </div>
+        <button id="updateButton" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Update Hero Content</button>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Get references to your HTML elements
+    const updateButton = document.getElementById('updateButton');
+    const heroTitle = document.getElementById('hero-title'); // Corrected ID
+    const heroDescription = document.getElementById('hero-description'); // Corrected ID
+    const imageUpload = document.getElementById('imageUpload');
+    const imagePreview = document.getElementById('imagePreview');
+    const heroImage = document.getElementById('hero-image'); // Corrected ID
+    const titleInput = document.getElementById('titleInput');
+    const descriptionTextarea = document.getElementById('descriptionTextarea');
+
+    // Check if elements exist before adding listeners (defensive coding)
+    if (updateButton && heroTitle && heroDescription && imageUpload && imagePreview && heroImage && titleInput && descriptionTextarea) {
+        // Add a click event listener to the "Update" button
+        updateButton.addEventListener('click', () => {
+            // Update the hero section's title and description with the input values
+            heroTitle.textContent = titleInput.value;
+            heroDescription.textContent = descriptionTextarea.value;
+        });
+
+        // Add a change event listener to the file input for the image
+        imageUpload.addEventListener('change', (event) => {
+            // FIX IS HERE: Access the first file in the FileList
+            const file = event.target.files[0]; // <--- Changed from event.target.files to event.target.files[0]
+
+            if (file) {
+                // Use FileReader to read the uploaded image file
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Set the new image source for both the preview and the hero section
+                    imagePreview.src = e.target.result;
+                    heroImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file); // Read the file as a data URL
+            }
+        });
+    } else {
+        console.error("One or more required HTML elements not found in the DOM.");
+    }
+});
+</script>   
+</body>
+</html>

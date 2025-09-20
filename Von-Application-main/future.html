@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify The Future Is Now Section</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #333;
+            color: white;
+            padding-top: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background-color: #575757;
+        }
+
+        .main-content {
+            margin-left: 250px; /* Adjust this to match sidebar width */
+            padding: 20px;
+            width: calc(100% - 250px);
+            box-sizing: border-box; /* Include padding in width calculation */
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .editable-h2-section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .editable-h2-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .editable-h2-section textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .content-block {
+            display: flex;
+            align-items: flex-start; /* Align text at the top */
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .content-block .number {
+            font-weight: bold;
+            flex-shrink: 0; /* Prevent number from shrinking */
+            width: 20px; /* Fixed width for alignment */
+        }
+
+        .content-block .text-area-wrapper {
+            flex-grow: 1;
+        }
+
+        .content-block textarea {
+            width: 100%;
+            min-height: 60px; /* Adjust height for content blocks */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .btn-update {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            align-self: flex-end; /* Align button to the bottom of the flex container */
+            margin-left: auto; /* Push button to the right */
+        }
+
+        .btn-update:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li><a href="hero.html">Hero</a></li>
+           <li><a href="lets_build.html">What is chatgpt</a></li>
+            <li><a href="future.html"class="active">The Future is Now</a></li>
+            <li><a href="early.html">Request early access</a></li>
+            <li><a href="happening.html">A Lot is Happening</a></li>
+            <li><a href="index.html">---back---</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Modify The Future Is Now Section</h1>
+        </div>
+
+        <div class="editable-h2-section">
+            <label for="section-h2-text">Section H2</label>
+            <textarea id="section-h2-text">The Future is Now and You Just Need To Realize it. Step into Future Today & Make it Happen.</textarea>
+            <button class="btn-update">Update</button>
+        </div>
+
+        <div class="section-card">
+            <div class="content-block">
+                <span class="number">1</span>
+                <div class="text-area-wrapper">
+                    <label for="content-block-1">Improving end distrusts</label>
+                    <textarea id="content-block-1">From they fine john he give of rich he. They age and draw mis like. Improving end distrusts may instantly was household applauded.</textarea>
+                </div>
+                <button class="btn-update">Update</button>
+            </div>
+
+            <div class="content-block">
+                <span class="number">2</span>
+                <div class="text-area-wrapper">
+                    <label for="content-block-2">Become the tended a</label>
+                    <textarea id="content-block-2">Considered sympathize ten uncommonly occasional assistance sufficient not. Letter of on become he tended active enable to.</textarea>
+                </div>
+                <button class="btn-update">Update</button>
+            </div>
+
+            <div class="content-block">
+                <span class="number">3</span>
+                <div class="text-area-wrapper">
+                    <label for="content-block-3">Message or am nothi</label>
+                    <textarea id="content-block-3">Led ask possible mistress relation elegance eat likewise debating, fly message or am nothing amongst chiefly address.</textarea>
+                </div>
+                <button class="btn-update">Update</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

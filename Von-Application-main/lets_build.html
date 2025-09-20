@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #333;
+            color: white;
+            padding-top: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background-color: #575757;
+        }
+
+        .main-content {
+            margin-left: 250px; /* Adjust this to match sidebar width */
+            padding: 20px;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .textarea-container {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-row span {
+            flex-basis: 120px; /* Fixed width for labels like "1. Chatbots" */
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .item-row input {
+            flex-grow: 1;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .btn-update {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-update:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li><a href="hero.html" >Hero</a></li>
+            <li><a href="lets_build.html"class="active">What is chatgpt</a></li>
+            <li><a href="future.html">The Future is Now</a></li>
+            <li><a href="early.html">Request early access</a></li>
+            <li><a href="happening.html">A Lot is Happening</a></li>
+            <li><a href="index.html">---back---</a></li>
+        </ul>
+    </div>
+
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Let's Build Something amazing with GPT-3 OpenAI</h1>
+        </div>
+
+        <div class="section-card">
+            <h3>Modified Section</h3>
+            <div class="textarea-container">
+                <textarea>We se sunion friends me message as delight While front do of plate heard on ought. His defective nor canvised residence pws Comestion has put inze apartments erous. At jainture ladyship an insisted so humanity he friendly bachelor entrance to only</textarea>
+            </div>
+            <button class="btn-update">Update</button>
+        </div>
+
+        <div class="section-card">
+            <div class="item-row">
+                <span>1. Chatbots</span>
+                <input type="text" value="We as opinionend the message as delight Whole finds of plane head huge">
+                <button class="btn-update">Update</button>
+            </div>
+            <div class="item-row">
+                <span>2. Knowledgebase</span>
+                <input type="text" value="At jointare ladyship an insisted so humanity Friendly bacheler entrance to on by As put in">
+                <button class="btn-update">Update</button>
+            </div>
+            <div class="item-row">
+                <span>3. Education</span>
+                <input type="text" value="At jointure ladyship ansted so hurtianity he friendly bachelor entance to on by Av put im">
+                <button class="btn-update">Update</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
